@@ -1,201 +1,351 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Google Tag Manager (speed-safe deferred loader) -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        var loaded = false;
-        var timer = 0;
-        var events = ["pointerdown", "touchstart", "click", "keydown", "scroll"];
-
-        function cleanup() {
-          if (timer) w.clearTimeout(timer);
-          events.forEach(function (e) {
-            w.removeEventListener(e, loadGTM);
-          });
-        }
-
-        function loadGTM() {
-          if (loaded) return;
-          loaded = true;
-          cleanup();
-          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-          var f = d.getElementsByTagName(s)[0];
-          var j = d.createElement(s);
-          var dl = l != "dataLayer" ? "&l=" + l : "";
-          j.async = true;
-          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-          f.parentNode.insertBefore(j, f);
-        }
-
-        events.forEach(function (e) {
-          w.addEventListener(e, loadGTM, { passive: true, once: true });
-        });
-        d.addEventListener("DOMContentLoaded", function () {
-          timer = w.setTimeout(loadGTM, 6000);
-        });
-      })(window, document, "script", "dataLayer", "GTM-5PZ88WLJ");
-    </script>
-    <!-- End Google Tag Manager -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.builder.io" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,700;8..60,800&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=Source+Serif+4:opsz,wght@8..60,700;8..60,800&display=swap"
-      />
-    </noscript>
-    <link
-      rel="icon"
-      type="image/webp"
-      href="https://cdn.builder.io/api/v1/image/assets%2Fe9508f1e32b34813a11957a3abee3959%2Fe1efdedf37544e5982cb5ee6c0980a0e?format=webp&width=64&height=64"
-    />
-    <!-- National Consumer Review SEO / Site Name Signals -->
-    <title>National Consumer Review</title>
-    <meta
-      name="description"
-      content="Independent product reviews, comparisons, and buying guides from National Consumer Review."
-    />
-    <link rel="canonical" href="https://nationalconsumerreview.com/" />
-    <meta property="og:site_name" content="National Consumer Review" />
-    <meta property="og:title" content="National Consumer Review" />
-    <meta
-      property="og:description"
-      content="Independent product reviews, comparisons, and buying guides from National Consumer Review."
-    />
-    <meta property="og:url" content="https://nationalconsumerreview.com/" />
-    <meta property="og:type" content="website" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "National Consumer Review",
-        "alternateName": "NCR",
-        "url": "https://nationalconsumerreview.com/"
-      }
-    </script>
-  </head>
-
-  <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-5PZ88WLJ"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
-
-    <script type="module" src="/client/App.tsx"></script>
-
-    <!-- Affiliate link tracking -->
-    <script>
-      (function () {
-        function clean(value) {
-          return (value || "").trim().replace(/\+$/g, "");
-        }
-
-        function getTrackingData() {
-          const pageParams = new URLSearchParams(window.location.search);
-
-          const googleClickId =
-            clean(pageParams.get("sub2")) ||
-            clean(pageParams.get("gclid")) ||
-            clean(pageParams.get("gbraid")) ||
-            clean(pageParams.get("wbraid"));
-
-          const keyword =
-            clean(pageParams.get("sub4")) ||
-            clean(pageParams.get("utm_term"));
-
-          const campaignId = clean(pageParams.get("utm_campaign"));
-          const adgroupId = clean(pageParams.get("adgroupid"));
-
-          const trackingData = {
-            source_id: "google",
-
-            // AdsBranded / Everflow tracking setup
-            sub1: campaignId, // Campaign ID
-            sub2: googleClickId, // Google Click ID / GCLID
-            sub3: adgroupId, // Ad Group ID
-            sub4: keyword, // Keyword
-            sub5: "top1_novavolt", // Prelander / angle label
-          };
-
-          // Backup Google click ID fields
-          if (clean(pageParams.get("gclid"))) {
-            trackingData.gclid = clean(pageParams.get("gclid"));
-          }
-
-          if (clean(pageParams.get("gbraid"))) {
-            trackingData.gbraid = clean(pageParams.get("gbraid"));
-          }
-
-          if (clean(pageParams.get("wbraid"))) {
-            trackingData.wbraid = clean(pageParams.get("wbraid"));
-          }
-
-          return trackingData;
-        }
-
-        function appendTrackingToLink(link) {
-          try {
-            const trackingData = getTrackingData();
-            const url = new URL(link.href);
-
-            Object.keys(trackingData).forEach(function (key) {
-              if (trackingData[key]) {
-                url.searchParams.set(key, trackingData[key]);
-              }
-            });
-
-            link.href = url.toString();
-          } catch (error) {
-            console.log("Tracking append error:", error);
-          }
-        }
-
-        document.addEventListener(
-          "click",
-          function (event) {
-            const link = event.target.closest
-              ? event.target.closest('a[href*="unbindgear.com/novavoltsolar"]')
-              : null;
-
-            if (link) {
-              appendTrackingToLink(link);
-            }
-          },
-          true,
-        );
-
-        document.addEventListener(
-          "auxclick",
-          function (event) {
-            const link = event.target.closest
-              ? event.target.closest('a[href*="unbindgear.com/novavoltsolar"]')
-              : null;
-
-            if (link) {
-              appendTrackingToLink(link);
-            }
-          },
-          true,
-        );
-      })();
-    </script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dog Dementia Supplements: What to Look For Before You Choose One | Pet Wellness Report</title>
+<meta name="description" content="A practical buyer's guide to dog dementia supplements: MCT nutrition, traditional cognitive-support ingredients, and newer cellular-energy formulas." />
+<meta name="robots" content="index,follow" />
+<!-- OPTIONAL: Add your canonical URL before publishing. -->
+<style>:root{--body-color:#282828;--headline-color:#111111;--muted-text:#707070;--border-color:#e3e3e3;--publication-accent:#1d5f50;--publication-accent-soft:#eef6f3;--cta-color:#d96d2b;--cta-hover:#bd581d;--max-article-width:780px;--wide-content-width:1060px;--page-bg:#ffffff;--soft-bg:#f7f7f5;--warning-bg:#fff9ed;--warning-border:#e7c879;--shadow:0 12px 35px rgba(20,30,25,0.08);}*{box-sizing:border-box;}html{scroll-behavior:smooth;}body{margin:0;background:var(--page-bg);color:var(--body-color);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}a{color:var(--publication-accent);}img{max-width:100%;height:auto;display:block;}button,a{-webkit-tap-highlight-color:transparent;}.site-header{background:#fff;border-bottom:1px solid var(--border-color);position:relative;z-index:10;}.header-top{max-width:var(--wide-content-width);margin:0 auto;padding:22px 24px 17px;display:flex;align-items:center;justify-content:space-between;gap:20px;}.brand{color:var(--headline-color);text-decoration:none;font-weight:900;letter-spacing:-0.04em;font-size:29px;line-height:1;}.brand span{color:var(--publication-accent);}.header-tagline{color:var(--muted-text);font-size:12px;text-transform:uppercase;letter-spacing:0.11em;font-weight:700;}.site-nav{border-top:1px solid #f0f0f0;overflow-x:auto;scrollbar-width:none;}.site-nav::-webkit-scrollbar{display:none;}.site-nav-inner{max-width:var(--wide-content-width);margin:0 auto;display:flex;gap:31px;padding:10px 24px 11px;white-space:nowrap;}.site-nav span{color:#353535;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.045em;}.disclosure-bar{background:#f7f7f7;border-bottom:1px solid var(--border-color);font-size:12px;line-height:1.45;color:#606060;}.disclosure-inner{max-width:var(--wide-content-width);margin:0 auto;padding:8px 24px;}.article-shell{max-width:var(--max-article-width);margin:0 auto;padding:34px 24px 72px;}.breadcrumb{color:var(--muted-text);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:18px;}.breadcrumb span{color:var(--publication-accent);}h1,h2,h3,h4{color:var(--headline-color);line-height:1.13;letter-spacing:-0.035em;margin-top:0;}h1{font-size:clamp(38px,5vw,55px);margin-bottom:17px;font-weight:900;}.dek{font-size:21px;line-height:1.48;color:#4d4d4d;margin:0 0 24px;}.byline-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0 17px;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);margin-bottom:24px;}.author{display:flex;align-items:center;gap:11px;min-width:0;}.author-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--publication-accent-soft);color:var(--publication-accent);font-size:12px;font-weight:900;border:1px solid #d8e9e3;flex:0 0 auto;}.author-name{display:block;font-size:13px;line-height:1.25;color:#282828;font-weight:800;}.author-role{display:block;color:var(--muted-text);font-size:11px;line-height:1.25;margin-top:2px;}.meta{font-size:12px;line-height:1.45;color:var(--muted-text);text-align:right;white-space:nowrap;}.editorial-image,.image-placeholder{margin:0 0 28px;border-radius:3px;overflow:hidden;}.image-placeholder{position:relative;min-height:430px;display:grid;place-items:center;background:radial-gradient(circle at 74% 23%,rgba(255,255,255,.85) 0 4%,transparent 5%),linear-gradient(135deg,#dfe8e4 0%,#f4f0e9 46%,#d6dfd9 100%);border:1px solid #d8dfdc;color:#4d5a56;text-align:center;}.image-placeholder .asset-label{max-width:520px;margin:auto;padding:24px;}.image-placeholder .asset-kicker{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--publication-accent);margin-bottom:8px;}.image-placeholder strong{display:block;font-size:24px;line-height:1.25;color:#27332f;margin-bottom:6px;}.image-placeholder small{display:block;font-size:13px;line-height:1.45;color:#67716e;}.image-caption{margin-top:7px;color:#858585;font-size:11px;line-height:1.35;}.article-intro p:first-of-type::first-letter{float:left;font-size:56px;line-height:.85;font-weight:900;padding:8px 7px 0 0;color:var(--publication-accent);}p{margin:0 0 18px;}strong{color:#171717;}sup a{text-decoration:none;font-size:11px;font-weight:800;}.medical-note{margin:24px 0 30px;border-left:4px solid var(--publication-accent);background:#f6f9f8;padding:16px 18px;font-size:14px;line-height:1.55;color:#4d5552;}.section{margin-top:49px;}.section h2{font-size:clamp(29px,4vw,37px);margin-bottom:18px;}.section h3{font-size:23px;margin:27px 0 10px;}.section-rule{width:54px;border:0;border-top:4px solid var(--publication-accent);margin:0 0 17px;}.quick-answer{background:var(--publication-accent-soft);border:1px solid #d6e7e0;border-radius:8px;padding:24px;margin:24px 0 10px;}.quick-answer .eyebrow,.callout .eyebrow,.product-panel .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.11em;font-weight:900;color:var(--publication-accent);margin-bottom:8px;}.quick-answer h3{margin:0 0 8px;}.approach-list{display:grid;gap:12px;margin-top:17px;}.approach-item{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:#fff;padding:14px;border:1px solid #deebe7;border-radius:6px;}.approach-number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--publication-accent);color:white;}.approach-item strong{font-size:16px;}.approach-item span{display:block;color:#626a67;font-size:14px;line-height:1.5;margin-top:2px;}.comparison-wrap{margin:26px 0 8px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(10,20,16,0.04);}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;}thead th{background:#1c2925;color:white;font-size:12px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:15px 14px;vertical-align:bottom;}tbody td{padding:17px 14px;border-top:1px solid var(--border-color);vertical-align:top;}tbody tr:nth-child(even){background:#fafafa;}tbody td:first-child{font-weight:800;color:#1d1d1d;}.callout{margin:27px 0;border:1px solid var(--border-color);border-radius:8px;padding:23px;background:#fff;box-shadow:var(--shadow);}.callout h3{margin:0 0 10px;}.callout p:last-child{margin-bottom:0;}.callout.warning{box-shadow:none;background:var(--warning-bg);border-color:var(--warning-border);}.mechanism-graphic{margin:25px 0 28px;padding:25px 20px;background:#f8faf9;border:1px solid #dfe5e2;border-radius:10px;}.mechanism-title{text-align:center;font-weight:900;color:#1d2824;font-size:18px;margin-bottom:17px;}.mechanism-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;}.mech-node{min-height:150px;border:1px solid #d9e0dd;border-radius:8px;background:#fff;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}.mech-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--publication-accent-soft);color:var(--publication-accent);font-weight:900;margin-bottom:8px;font-size:18px;}.mech-node strong{font-size:14px;line-height:1.3;}.mech-node span{color:#6b736f;font-size:12px;line-height:1.35;margin-top:4px;}.arrow{color:var(--publication-accent);font-size:26px;font-weight:900;}.product-panel{display:grid;grid-template-columns:42% 1fr;gap:26px;align-items:center;border:1px solid #dedede;background:#fff;border-radius:10px;overflow:hidden;margin:26px 0 22px;box-shadow:var(--shadow);}.product-panel img{width:100%;height:100%;object-fit:cover;min-height:375px;}.product-copy{padding:24px 26px 24px 0;}.product-copy h3{margin:0 0 11px;font-size:28px;}.product-copy p{font-size:15px;line-height:1.58;}.ingredient-chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;}.ingredient-chips span{background:#f3f3f3;border:1px solid #e2e2e2;color:#373737;font-size:12px;font-weight:800;padding:6px 9px;border-radius:999px;}.cta-block{margin:28px 0;padding:25px;background:#f7f5f0;border:1px solid #e5e0d7;border-radius:9px;text-align:center;}.cta-block strong.cta-title{display:block;font-size:20px;line-height:1.28;margin-bottom:7px;}.cta-block p{color:#606060;font-size:14px;line-height:1.5;margin:0 auto 14px;max-width:580px;}.cta-button{display:inline-block;background:var(--cta-color);color:#fff !important;text-decoration:none;font-size:16px;line-height:1.2;font-weight:900;padding:15px 24px;border-radius:5px;min-width:min(100%,330px);box-shadow:0 5px 0 rgba(94,38,6,.18);transition:transform .12s ease,background .12s ease;}.cta-button:hover{background:var(--cta-hover);transform:translateY(-1px);}.cta-sub{display:block;margin-top:10px;color:#767676;font-size:11px;line-height:1.4;}.routine-list{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:9px;}.routine-list li{position:relative;padding:10px 12px 10px 38px;background:#fafafa;border:1px solid #e8e8e8;border-radius:6px;font-size:15px;line-height:1.45;}.routine-list li::before{content:"×";position:absolute;left:13px;top:8px;color:#a6433f;font-weight:900;font-size:18px;}.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;}.fit-card{border:1px solid var(--border-color);border-radius:8px;overflow:hidden;background:#fff;}.fit-card h3{margin:0;font-size:17px;letter-spacing:-.015em;padding:15px 17px;background:#f5f7f6;border-bottom:1px solid var(--border-color);}.fit-card:first-child h3{color:var(--publication-accent);}.fit-card ul{list-style:none;margin:0;padding:8px 17px 14px;}.fit-card li{position:relative;padding:9px 0 9px 26px;font-size:14px;line-height:1.5;border-bottom:1px solid #f0f0f0;}.fit-card li:last-child{border-bottom:0;}.fit-card li::before{position:absolute;left:0;top:9px;font-weight:900;}.fit-card:first-child li::before{content:"✓";color:var(--publication-accent);}.fit-card:last-child li::before{content:"→";color:#777;}.checklist{counter-reset:checklist;margin:23px 0;display:grid;gap:13px;}.check-item{counter-increment:checklist;display:grid;grid-template-columns:42px 1fr;gap:13px;padding:16px;border:1px solid var(--border-color);border-radius:7px;background:#fff;}.check-item::before{content:counter(checklist);width:38px;height:38px;border-radius:50%;background:#1f2e29;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;}.check-item strong{display:block;font-size:16px;line-height:1.4;margin-top:1px;}.check-item span{display:block;color:#686868;font-size:14px;line-height:1.45;margin-top:3px;}.bottom-line{margin-top:50px;border-top:5px solid #1e2925;border-bottom:1px solid var(--border-color);padding:27px 0 32px;}.bottom-line h2{margin-bottom:16px;}.guarantee-box{display:flex;align-items:center;gap:16px;margin:25px 0;padding:19px;background:#eef6f3;border:1px solid #cfe2da;border-radius:8px;}.guarantee-seal{width:70px;height:70px;border-radius:50%;background:var(--publication-accent);color:#fff;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.1;font-weight:900;flex:0 0 auto;border:4px double #cfe2da;}.guarantee-box strong{display:block;font-size:18px;}.guarantee-box span{display:block;font-size:13px;color:#5c6863;line-height:1.45;margin-top:3px;}.sources{margin-top:48px;padding-top:25px;border-top:1px solid var(--border-color);}.sources h2{font-size:25px;margin-bottom:13px;}.sources p.source-note{font-size:12px;color:#777;line-height:1.5;}.sources ol{padding-left:23px;margin:18px 0 0;}.sources li{padding-left:4px;margin-bottom:11px;color:#5f5f5f;font-size:12px;line-height:1.48;word-break:break-word;}.sources a{overflow-wrap:anywhere;}.site-footer{background:#161d1a;color:#cbd2cf;padding:37px 24px;}.footer-inner{max-width:var(--wide-content-width);margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:start;}.footer-brand{color:#fff;font-weight:900;font-size:20px;margin-bottom:8px;}.footer-copy{max-width:610px;font-size:12px;line-height:1.55;color:#aeb7b3;}.footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 18px;}.footer-links a{color:#d7dfdc;font-size:12px;text-decoration:none;}.copyright{max-width:var(--wide-content-width);margin:24px auto 0;border-top:1px solid #2d3834;padding-top:16px;font-size:11px;color:#89948f;}@media (max-width:760px){body{font-size:17px;line-height:1.67;}.header-top{padding:17px 18px 13px;}.brand{font-size:24px;}.header-tagline{display:none;}.site-nav-inner{gap:22px;padding:9px 18px 10px;}.site-nav span{font-size:11px;}.disclosure-inner{padding:7px 18px;}.article-shell{padding:25px 18px 54px;}h1{font-size:39px;}.dek{font-size:19px;}.byline-row{align-items:flex-start;}.meta{white-space:normal;}.image-placeholder{min-height:320px;}.section{margin-top:42px;}.quick-answer{padding:19px;}.mechanism-flow{grid-template-columns:1fr;gap:8px;}.arrow{transform:rotate(90deg);text-align:center;line-height:1;}.mech-node{min-height:auto;padding:15px;}.product-panel{grid-template-columns:1fr;}.product-panel img{min-height:0;max-height:480px;object-position:center;}.product-copy{padding:0 20px 23px;}.fit-grid{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr;}.footer-links{justify-content:flex-start;}.comparison-wrap{border:0;overflow:visible;box-shadow:none;}table,tbody,tr,td{display:block;width:100%;}thead{display:none;}tbody tr{border:1px solid var(--border-color);border-radius:7px;overflow:hidden;margin-bottom:14px;background:#fff !important;}tbody td{display:grid;grid-template-columns:36% 1fr;gap:12px;padding:12px 14px;border-top:1px solid #eee;}tbody td:first-child{border-top:0;background:#f3f6f5;}tbody td::before{content:attr(data-label);color:#777;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}}@media (max-width:430px){h1{font-size:35px;}.byline-row{display:block;}.meta{text-align:left;margin-top:11px;}.article-intro p:first-of-type::first-letter{font-size:48px;}.guarantee-box{align-items:flex-start;}.guarantee-seal{width:62px;height:62px;font-size:10px;}tbody td{grid-template-columns:1fr;gap:3px;}}</style>
+</head>
+<body>
+<header class="site-header">
+<div class="header-top">
+<div class="brand" aria-label="Pet Wellness Report">Pet Wellness <span>Report</span></div>
+<div class="header-tagline">Practical guides for better pet care decisions</div>
+</div>
+<nav class="site-nav" aria-label="Editorial categories">
+<div class="site-nav-inner">
+<span>Senior Dogs</span>
+<span>Nutrition</span>
+<span>Mobility</span>
+<span>Wellness</span>
+<span>Research</span>
+</div>
+</nav>
+</header>
+<div class="disclosure-bar">
+<div class="disclosure-inner">
+<strong>Editorial disclosure:</strong> This buyer's guide contains affiliate links. If you purchase through one, the publisher may earn a commission at no added cost to you. Product selection and evidence notes are presented separately from the offer.
+</div>
+</div>
+<main>
+<article class="article-shell">
+<div class="breadcrumb"><span>Senior Dogs</span> &nbsp;›&nbsp; Cognitive Support &nbsp;›&nbsp; Buyer's Guide</div>
+<h1>Dog Dementia Supplements: What to Look For Before You Choose One</h1>
+<p class="dek">MCT-focused nutrition, traditional cognitive-support ingredients, and newer cellular-energy formulas take very different approaches. Here's what actually separates them.</p>
+<div class="byline-row">
+<div class="author">
+<div class="author-avatar" aria-hidden="true">PWR</div>
+<div>
+<span class="author-name">Pet Wellness Report Editorial Team</span>
+<span class="author-role">Buyer-guide research desk</span>
+</div>
+</div>
+<div class="meta">Updated Aug 8, 2026<br />9 min read · 9 sources</div>
+</div>
+<!-- REPLACE_IMAGE: Editorial hero photo. Recommended: senior dog at home, landscape 1600x900, no text overlay. -->
+<figure class="editorial-image">
+<div class="image-placeholder" role="img" aria-label="Placeholder for a senior dog editorial hero photograph">
+<div class="asset-label">
+<span class="asset-kicker">Hero image placeholder</span>
+<strong>Senior dog in a familiar home setting</strong>
+<small>Recommended replacement: natural editorial photo, 16:9, no medical imagery or before/after treatment implication.</small>
+</div>
+</div>
+<figcaption class="image-caption">A useful supplement comparison starts with the approach—not the number of ingredients on the label.</figcaption>
+</figure>
+<div class="article-intro">
+<p>If you're searching for a dog dementia supplement, you've probably already noticed changes you can't simply ignore—and you have probably also discovered that there is no shortage of products claiming to support an aging dog's brain.</p>
+<p><strong>The harder question isn't whether supplements exist. It's figuring out what you're actually comparing.</strong></p>
+<p>One formula may be built around alternative brain fuel. Another may center on antioxidants, phosphatidylserine, SAMe, omega-3s, or vitamins. A newer group starts farther upstream, with ingredients tied to cellular-energy and NAD+ pathways.</p>
+<p>Those are not interchangeable ideas. And if you're trying to make a sensible decision for a senior dog, understanding the category first is more useful than scanning star ratings and picking the bottle with the longest ingredient list.</p>
+</div>
+<div class="medical-note">
+<strong>Important:</strong> canine cognitive dysfunction can overlap with pain, sensory loss, endocrine disease, urinary problems, neurological disease, medication effects, and other conditions. Supplements are not a substitute for a veterinary evaluation, especially when confusion or behavior changes are new, sudden, or worsening.
+</div>
+<section class="section" id="short-version">
+<hr class="section-rule" />
+<h2>The Short Version</h2>
+<p>Products sold for senior-dog cognitive support generally fall into a few broad nutritional strategies. The categories overlap, but thinking this way makes comparison much easier.</p>
+<div class="quick-answer">
+<div class="eyebrow">Quick answer</div>
+<h3>Start by asking what the formula is trying to support.</h3>
+<div class="approach-list">
+<div class="approach-item">
+<div class="approach-number">1</div>
+<div><strong>Brain-fuel / dietary support</strong><span>Often MCT-focused. The goal is to provide ketone bodies as an alternative energy source for the aging brain. Dog-specific clinical diet data exist for this approach.<sup><a href="#source-1">[1]</a></sup></span></div>
+</div>
+<div class="approach-item">
+<div class="approach-number">2</div>
+<div><strong>Traditional cognitive-support formulas</strong><span>May use SAMe, phosphatidylserine, antioxidants, omega-3s, vitamins, or multi-ingredient blends. Evidence varies meaningfully by ingredient and formulation.<sup><a href="#source-2">[2]</a></sup><sup><a href="#source-3">[3]</a></sup></span></div>
+</div>
+<div class="approach-item">
+<div class="approach-number">3</div>
+<div><strong>Cellular-energy / mitochondrial support</strong><span>A newer category built around cellular-energy biology and NAD+ pathways. NAD+ is central to energy metabolism, but canine supplement evidence in this category is still emerging.<sup><a href="#source-4">[4]</a></sup><sup><a href="#source-5">[5]</a></sup></span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>Not All “Dog Dementia Supplements” Are Trying to Do the Same Thing</h2>
+<p>Search results tend to collapse everything into one shelf: “brain supplements.” That makes it tempting to compare products by rating, price, number of ingredients, or how many benefits are listed on the front of the bottle.</p>
+<p>But a longer label is not automatically a better match. <strong>The more useful question is: what nutritional problem is this formula built around?</strong></p>
+<p>An MCT-centered diet is largely a brain-fuel strategy. A SAMe or phosphatidylserine formula is working from a different nutritional rationale. An NAD-oriented formula is making a cellular-energy argument. The desired outcome may sound similar—supporting an aging dog's cognition—but the path being emphasized is different.</p>
+<!-- REPLACE_IMAGE: Context image. Recommended: older dog calmly interacting with owner, no staged medical scene. -->
+<figure class="editorial-image" style="margin-top:30px;">
+<div class="image-placeholder" style="min-height:360px; background:linear-gradient(135deg,#eee9df 0%,#e4ece7 100%);" role="img" aria-label="Placeholder for a senior dog cognitive aging contextual photograph">
+<div class="asset-label">
+<span class="asset-kicker">Supporting image placeholder</span>
+<strong>Senior dog + owner, ordinary daily moment</strong>
+<small>Use a quiet, credible editorial image—not a dramatic “sick dog” visual.</small>
+</div>
+</div>
+</figure>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>A Fair Comparison of the Three Main Approaches</h2>
+<p>No single row below is automatically “best.” The right fit depends on what you want to try, what your veterinarian recommends, and how much dog-specific evidence you want behind the exact approach.</p>
+<div class="comparison-wrap">
+<table aria-label="Comparison of dog cognitive support supplement approaches">
+<thead>
+<tr>
+<th>Approach</th>
+<th>Common ingredients / components</th>
+<th>What it focuses on</th>
+<th>What to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Approach">Brain-fuel / dietary support</td>
+<td data-label="Common ingredients">MCTs, omega-3s, antioxidant-enriched therapeutic diets</td>
+<td data-label="Focus">Providing alternative fuel and broader nutritional support for the aging brain</td>
+<td data-label="Consider">Among the stronger dog-specific nutritional evidence bases; often requires changing or adding to the dog's diet.<sup><a href="#source-1">[1]</a></sup></td>
+</tr>
+<tr>
+<td data-label="Approach">Traditional cognitive support</td>
+<td data-label="Common ingredients">SAMe, phosphatidylserine, antioxidants, DHA/EPA, vitamins, mixed nutraceutical blends</td>
+<td data-label="Focus">Oxidative stress, neuronal membrane support, methylation pathways, and general brain nutrition</td>
+<td data-label="Consider">Some ingredients have canine trials; many retail formulas combine ingredients at different doses, so evidence cannot be assumed to transfer across products.<sup><a href="#source-2">[2]</a></sup><sup><a href="#source-3">[3]</a></sup></td>
+</tr>
+<tr>
+<td data-label="Approach">Cellular-energy support</td>
+<td data-label="Common ingredients">NAD+ precursors such as NMN/related compounds, NAD+, CoQ10; sometimes resveratrol</td>
+<td data-label="Focus">Cellular energy metabolism, mitochondrial function, and broader aging biology</td>
+<td data-label="Consider">Scientifically interesting and newer in dogs. A 2024 canine trial tested a proprietary senolytic + NAD-precursor combination—not Pawprint—and more direct product-specific research is still needed.<sup><a href="#source-5">[5]</a></sup></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>The Newer Approach: Looking at Cellular Energy</h2>
+<p>This is the part of the category that can sound more technical than it needs to.</p>
+<p>Every cell has to turn nutrients into usable energy. Mitochondria are a major part of that process, and <strong>NAD+ is one of the coenzymes involved in the reactions that help cells extract energy from nutrients and support mitochondrial metabolism.</strong><sup><a href="#source-4">[4]</a></sup></p>
+<p>A simple way to think about it is a power system. Traditional cognitive formulas may focus on specific nutrients associated with the brain. Cellular-energy formulas ask a different question: <strong>what about the energy machinery the brain—and the rest of the body—depends on?</strong></p>
+<div class="mechanism-graphic" role="img" aria-label="Simple diagram showing nutrients feeding cellular energy systems which support energy-demanding tissues">
+<div class="mechanism-title">A simple way to picture the cellular-energy approach</div>
+<div class="mechanism-flow">
+<div class="mech-node">
+<div class="mech-icon">1</div>
+<strong>Food + nutrients</strong>
+<span>Raw material enters normal metabolism</span>
+</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="mech-node">
+<div class="mech-icon">⚡</div>
+<strong>Cellular energy system</strong>
+<span>NAD+/NADH and mitochondria participate in energy-producing pathways</span>
+</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="mech-node">
+<div class="mech-icon">3</div>
+<strong>Energy-demanding tissues</strong>
+<span>Brain, muscle, heart, and other tissues depend on cellular energy</span>
+</div>
+</div>
+</div>
+<p>NMN is an NAD+ precursor. CoQ10 is a component of the mitochondrial respiratory chain.<sup><a href="#source-9">[9]</a></sup> Pawprint also includes resveratrol, but the presence of any one of these ingredients should not be treated as dog-specific cognitive proof.<sup><a href="#source-7">[7]</a></sup></p>
+<div class="callout warning">
+<div class="eyebrow">Evidence reality check</div>
+<h3>Interesting mechanism does not equal proven dementia treatment.</h3>
+<p>A 2024 randomized trial in senior dogs with mild-to-moderate cognitive impairment found an improvement in <em>owner-assessed</em> cognitive scores with a proprietary senolytic + NAD-precursor combination at three months, while in-house cognitive testing did not show a significant difference. The intervention was not Pawprint Protocol.<sup><a href="#source-5">[5]</a></sup></p>
+<p>The canine NMN study often cited in this space was primarily a short-term safety/toxicity study in beagles—not a dementia efficacy trial.<sup><a href="#source-6">[6]</a></sup></p>
+</div>
+</section>
+<section class="section" id="pawprint-fit">
+<hr class="section-rule" />
+<h2>So Where Does Pawprint Protocol Fit?</h2>
+<p>Pawprint Protocol is <strong>one example of a formula built specifically around the cellular-energy / longevity approach.</strong> According to the official product page, it is a 2 fl oz liquid supplement built around NMN, NAD+, CoQ10, and resveratrol, with daily directions scaled by the dog's weight.<sup><a href="#source-7">[7]</a></sup></p>
+<p>That makes it a different comparison than an MCT diet or a SAMe-first cognitive formula. The reason to examine Pawprint is not that those other approaches are “wrong.” It is that Pawprint is deliberately centered on a different nutritional thesis.</p>
+<div class="product-panel">
+<img src="data:image/jpeg;base64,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" alt="Official Pawprint Protocol product image showing the liquid dropper bottle" />
+<div class="product-copy">
+<div class="eyebrow">Where it fits</div>
+<h3>Pawprint Protocol</h3>
+<p><strong>Format:</strong> liquid drops<br /><strong>Positioning:</strong> cellular-energy / healthy-aging support<br /><strong>Weight-based directions:</strong> ½ to 2 droppers per day depending on dog size, per the official page.</p>
+<div class="ingredient-chips" aria-label="Pawprint Protocol key ingredients">
+<span>NMN</span><span>NAD+</span><span>CoQ10</span><span>Resveratrol</span>
+</div>
+<p style="font-size:12px;color:#767676;margin-bottom:0;">This guide does not treat Pawprint as a proven therapy for canine cognitive dysfunction. The product's ingredients and serving directions are taken from the official Pawprint page.<sup><a href="#source-7">[7]</a></sup></p>
+</div>
+</div>
+<div class="cta-block">
+<strong class="cta-title">Interested specifically in the cellular-energy approach?</strong>
+<p>Review the current Pawprint Protocol formula, serving directions, pricing, and availability on the official offer page.</p>
+<a class="cta-button offer-link" href="#" rel="sponsored">Learn More About Pawprint Protocol</a>
+<span class="cta-sub">Affiliate link · Opens in the same tab · 90-day money-back guarantee listed by Pawprint</span>
+</div>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>One Thing Most Supplement Guides Overlook</h2>
+<p>A formula can look impressive on paper and still fail in the kitchen.</p>
+<p>In the customer-review research supplied for this guide, competing NAD/longevity products were chews or powders. Lower-star reviews repeatedly described the same practical problems: dogs refusing the taste, owners adding water or oil, breaking chews apart, soaking them, hiding them in wet food, and sometimes throwing away a meal or an expensive product the dog would not take.<sup><a href="#source-8">[8]</a></sup></p>
+<ul class="routine-list" aria-label="Common administration frustrations found in competing supplement reviews">
+<li>Powder mixed through a full meal the dog then refuses</li>
+<li>Chews broken into smaller pieces or hidden in wet food</li>
+<li>Extra toppers, broth, oil, or water added just to disguise a dose</li>
+<li>Dogs eating around the supplement and leaving it behind</li>
+</ul>
+<p><strong>A formula only matters if you can realistically keep your dog on the routine.</strong></p>
+<p>Pawprint's practical difference is straightforward: it is a weight-dosed liquid rather than another chew or powder. The official directions say it can be given with food, and the serving amount changes with dog size.<sup><a href="#source-7">[7]</a></sup></p>
+<p>That does <em>not</em> prove every dog will like the taste. It simply changes the administration problem—and for an owner who has already fought with powders or chews, that may be a meaningful reason to prefer the format.</p>
+<!-- REPLACE_IMAGE: Liquid-format routine image. Recommended: owner dispensing drops onto food, natural kitchen light, no fake reaction shot. -->
+<figure class="editorial-image" style="margin-top:28px;">
+<div class="image-placeholder" style="min-height:340px;background:linear-gradient(145deg,#e3ece8 0%,#f7f3ec 100%);" role="img" aria-label="Placeholder for liquid supplement feeding routine photograph">
+<div class="asset-label">
+<span class="asset-kicker">Supporting image placeholder</span>
+<strong>Liquid drops added during a normal feeding routine</strong>
+<small>Recommended replacement: close-up editorial photo, no “dog loves it” implication unless you have substantiation.</small>
+</div>
+</div>
+</figure>
+<div class="cta-block">
+<strong class="cta-title">Prefer drops over another chew or powder?</strong>
+<p>See the official weight-based directions and current Pawprint Protocol options.</p>
+<a class="cta-button offer-link" href="#" rel="sponsored">Check Pawprint Protocol Availability</a>
+<span class="cta-sub">90-day money-back guarantee listed on PawprintLab.com</span>
+</div>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>Who This Approach May Make the Most Sense For</h2>
+<p>The most credible buyer's guide should also make it easy to decide when the featured product is <em>not</em> the most logical fit.</p>
+<div class="fit-grid">
+<div class="fit-card">
+<h3>May be worth considering if…</h3>
+<ul>
+<li>You specifically want to explore a cellular-energy / longevity-oriented nutritional approach.</li>
+<li>You prefer a liquid rather than another chew or powder.</li>
+<li>You want NMN + NAD+ + CoQ10 + resveratrol in one formula.</li>
+<li>You want serving directions that scale around your dog's body weight.</li>
+</ul>
+</div>
+<div class="fit-card">
+<h3>Another approach may make more sense if…</h3>
+<ul>
+<li>You specifically want an MCT-focused nutritional strategy with stronger direct canine cognition data.</li>
+<li>You specifically want SAMe, phosphatidylserine, or another traditional cognitive-support ingredient.</li>
+<li>You are looking for prescription treatment rather than a supplement.</li>
+<li>Your veterinarian has recommended a specific treatment plan you intend to follow.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section">
+<hr class="section-rule" />
+<h2>What I Would Look For Before Buying Any Dog Cognitive Supplement</h2>
+<p>Whatever brand you choose, these questions cut through most of the marketing quickly.</p>
+<div class="checklist">
+<div class="check-item"><div><strong>What approach is the formula actually built around?</strong><span>MCT brain fuel? Traditional nutraceutical support? Cellular-energy biology? “More ingredients” is not an approach.</span></div></div>
+<div class="check-item"><div><strong>Are the ingredients and serving directions clear?</strong><span>Look for transparent labeling and directions that make sense for your dog's size and routine.</span></div></div>
+<div class="check-item"><div><strong>How much of the evidence is actually in dogs?</strong><span>Human and rodent research can be useful background, but it is not the same as a canine clinical trial.</span></div></div>
+<div class="check-item"><div><strong>Will my dog realistically take it consistently?</strong><span>A perfect label is not useful if every dose requires a negotiation at the food bowl.</span></div></div>
+<div class="check-item"><div><strong>Am I buying one targeted formula—or building a stack by accident?</strong><span>Check overlap with food, multivitamins, joint products, medications, and other supplements. Your veterinarian can help review the full list.</span></div></div>
+<div class="check-item"><div><strong>What happens if it is not a fit?</strong><span>Refund policy, subscription terms, and cancellation rules matter more when you have already spent money cycling through products.</span></div></div>
+</div>
+</section>
+<section class="bottom-line">
+<h2>The Bottom Line</h2>
+<p>There is not much value in treating every “dog dementia supplement” as interchangeable.</p>
+<p>MCT-centered nutrition, traditional cognitive-support ingredients, and cellular-energy formulas are built around different ideas. <strong>For someone specifically interested in the newer cellular-energy approach, Pawprint Protocol is one option worth examining because it combines NMN, NAD+, CoQ10, and resveratrol in a weight-dosed liquid format.</strong><sup><a href="#source-7">[7]</a></sup></p>
+<p>The tradeoff is equally important: MCT-centered nutrition has more direct canine cognition data than Pawprint's exact NMN/NAD+/CoQ10/resveratrol combination, while the research on NAD-oriented interventions in senior dogs is promising but early.<sup><a href="#source-1">[1]</a></sup><sup><a href="#source-5">[5]</a></sup> Pawprint should be evaluated as a supplement built around an emerging mechanism—not as a proven treatment for canine dementia.</p>
+<div class="guarantee-box">
+<div class="guarantee-seal">90<br />DAY<br />GUARANTEE</div>
+<div>
+<strong>90-day money-back guarantee</strong>
+<span>Pawprint's official site currently lists a 90-day money-back guarantee, which reduces the financial risk of trying the format and formula.<sup><a href="#source-7">[7]</a></sup></span>
+</div>
+</div>
+<div class="cta-block" style="margin-bottom:0;">
+<strong class="cta-title">Want to examine Pawprint before deciding?</strong>
+<p>Check the current formula, price, serving instructions, guarantee, and availability directly on PawprintLab.com.</p>
+<a class="cta-button offer-link" href="#" rel="sponsored">Check Pawprint Protocol Availability</a>
+<span class="cta-sub">Affiliate link · Same-tab destination · Individual results vary</span>
+</div>
+</section>
+<section class="sources" id="sources">
+<h2>Sources &amp; References</h2>
+<p class="source-note">The educational claims above are deliberately narrower than many supplement marketing pages. Product-specific facts come from Pawprint's official site; broader scientific context comes from published research. No study below is presented as a clinical trial of Pawprint Protocol unless explicitly stated (none is).</p>
+<ol>
+<li id="source-1"><strong>Pan Y, et al.</strong> “Efficacy of a Therapeutic Diet on Dogs With Signs of Cognitive Dysfunction Syndrome (CDS): A Prospective Double Blinded Placebo Controlled Clinical Study.” <em>Frontiers in Nutrition</em>, 2018. <a href="https://pubmed.ncbi.nlm.nih.gov/30619873/" target="_blank" rel="noopener">PubMed record</a>.</li>
+<li id="source-2"><strong>Rème CA, et al.</strong> “Effect of S-adenosylmethionine tablets on the reduction of age-related mental decline in dogs: a double-blinded, placebo-controlled trial.” 2008. <a href="https://pubmed.ncbi.nlm.nih.gov/18597245/" target="_blank" rel="noopener">PubMed record</a>.</li>
+<li id="source-3"><strong>Systematic review:</strong> “Enhancing cognitive functions in aged dogs and cats: a systematic review of enriched diets and nutraceuticals.” 2024/2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12181554/" target="_blank" rel="noopener">PMC full text</a>.</li>
+<li id="source-4"><strong>Cantó C, Menzies KJ, Auwerx J.</strong> “NAD+ metabolism and the control of energy homeostasis.” <em>Cell Metabolism</em>, 2015. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4487780/" target="_blank" rel="noopener">PMC full text</a>.</li>
+<li id="source-5"><strong>Simon KE, et al.</strong> “A randomized, controlled clinical trial demonstrates improved owner-assessed cognitive function in senior dogs receiving a senolytic and NAD+ precursor combination.” <em>Scientific Reports</em>, 2024. <a href="https://www.nature.com/articles/s41598-024-63031-w" target="_blank" rel="noopener">Nature / Scientific Reports</a>.</li>
+<li id="source-6"><strong>You M, et al.</strong> “Subacute Toxicity Study of Nicotinamide Mononucleotide via Oral Administration.” Includes a 14-day beagle-dog safety arm. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7770224/" target="_blank" rel="noopener">PMC full text</a>.</li>
+<li id="source-7"><strong>Pawprint Protocol official product page.</strong> Used for product format, ingredient stack, weight-based serving directions, and 90-day guarantee. <a href="https://pawprintlab.com/products/pawprint-lab/" target="_blank" rel="noopener">PawprintLab.com</a>.</li>
+<li id="source-8"><strong>Customer-review research supplied for this guide.</strong> Amazon 1–4-star reviews of competing NAD/longevity dog powders and chews, 2025–2026. Used only to summarize practical administration complaints (taste refusal, mixing, hiding, wasted food), not to make efficacy claims.</li>
+<li id="source-9"><strong>Alcázar-Fabra M, et al.</strong> “Metabolic Targets of Coenzyme Q10 in Mitochondria.” 2021. Used only for the biochemical role of CoQ in the mitochondrial respiratory chain. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8066821/" target="_blank" rel="noopener">PMC full text</a>.</li>
+</ol>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div>
+<div class="footer-brand">Pet Wellness Report</div>
+<div class="footer-copy">
+Pet Wellness Report publishes general educational buyer's guides for pet owners. This page is not veterinary advice and does not diagnose, treat, cure, or prevent disease. Always discuss new supplements with your veterinarian, particularly if your dog takes medications or has an existing health condition.
+<br /><br />
+<strong style="color:#eef2f0;">Affiliate disclosure:</strong> We may receive compensation when readers purchase through product links on this page.
+</div>
+</div>
+<div class="footer-links">
+<!-- REPLACE: legal/contact URLs before launch -->
+<a href="#">Privacy Policy</a>
+<a href="#">Terms</a>
+<a href="#">Contact</a>
+<a href="#">Affiliate Disclosure</a>
+</div>
+</div>
+<div class="copyright">© 2026 Pet Wellness Report. All rights reserved. Editorial publication identity is a neutral informational shell and should be paired with your real legal entity/contact details before publishing.</div>
+</footer>
+<script>
+// ============================================================
+// EDIT THIS ONE VALUE BEFORE PUBLISHING.
+// Every product CTA on the page uses the same destination.
+// ============================================================
+const OFFER_URL = "PASTE_AFFILIATE_URL_HERE";
+document.addEventListener("DOMContentLoaded", () => {
+document.querySelectorAll(".offer-link").forEach((link) => {
+if (OFFER_URL && OFFER_URL !== "PASTE_AFFILIATE_URL_HERE") {
+link.href = OFFER_URL;
+} else {
+link.href = "#pawprint-fit";
+link.addEventListener("click", (event) => {
+event.preventDefault();
+alert("Set OFFER_URL near the bottom of the HTML before publishing.");
+});
+}
+});
+});
+</script>
+</body>
 </html>
